@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 const pressStart2P = Press_Start_2P({
   subsets: ['latin'],
   weight: '400',
-  variable: '--font-press-start-2p',
 });
 
 export const metadata: Metadata = {
@@ -22,10 +21,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn('dark', pressStart2P.variable)}>
+    <html lang="en" className="dark">
       <body
         className={cn(
-          'h-dvh bg-background text-foreground antialiased overflow-hidden font-body'
+          'h-dvh bg-background text-foreground antialiased overflow-hidden',
+          pressStart2P.className
         )}
       >
         <div className="relative flex h-full flex-col bg-background">
