@@ -23,10 +23,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-background font-body text-foreground antialiased">
-        <div className="relative flex min-h-dvh flex-col bg-background">
+      <body className="h-dvh bg-background font-body text-foreground antialiased overflow-hidden">
+        <div className="relative flex h-full flex-col bg-background">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 flex flex-col">{children}</main>
         </div>
         <Toaster />
       </body>
