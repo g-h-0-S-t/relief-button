@@ -65,7 +65,7 @@ export function ReliefButtonPage() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center gap-8 relative">
+    <div className="flex flex-col justify-center items-center gap-8 relative py-4">
       {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
       <AnimatePresence>
         {showMilestone && (
