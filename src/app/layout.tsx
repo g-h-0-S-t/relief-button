@@ -11,7 +11,7 @@ const pressStart2P = Press_Start_2P({
   variable: '--font-press-start',
 });
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Relief Button',
   description: 'An app to help you relax and reduce stress.',
 };
@@ -23,10 +23,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning={true} className="dark">
-      <body className={'h-dvh bg-background text-foreground antialiased overflow-hidden font-sans'} suppressHydrationWarning={true}>
-        <div className={cn('relative flex h-dvh flex-col bg-background text-foreground', pressStart2P.variable)}>
+      <body
+        className={cn(
+          'h-dvh bg-background text-foreground antialiased overflow-hidden font-sans',
+          pressStart2P.variable
+        )}
+        suppressHydrationWarning={true}
+      >
+        <div className="relative flex h-dvh flex-col bg-background text-foreground">
           <Header />
-          <main className={`flex-1 flex flex-col justify-center items-center`}>{children}</main>
+          <main className="flex-1 flex flex-col justify-center items-center">{children}</main>
         </div>
         <Toaster />
       </body>
