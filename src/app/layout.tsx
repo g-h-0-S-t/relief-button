@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { Press_Start_2P } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
 
-const pressStart2P = Press_Start_2P({
+const inter = Inter({
   subsets: ['latin'],
-  weight: '400',
+  variable: '--font-sans',
 });
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function RootLayout({
       >
         <div className={`relative flex h-full flex-col bg-background`}>
           <Header />
-          <main className={`flex-1 flex flex-col ${pressStart2P.className}`}>{children}</main>
+          <main className={`flex-1 flex flex-col`}>{children}</main>
         </div>
         <Toaster />
       </body>
