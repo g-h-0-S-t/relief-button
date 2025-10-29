@@ -70,10 +70,10 @@ export function ProgressiveRelaxationForm() {
   }
 
   return (
-    <div className="grid gap-12 md:grid-cols-1">
+    <div className="grid gap-12 md:grid-cols-1 w-full max-w-4xl text-left">
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl">Create Your Script</CardTitle>
+          <CardTitle className="text-2xl text-center">Create Your Script</CardTitle>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -134,14 +134,16 @@ export function ProgressiveRelaxationForm() {
                   )}
                 />
               </div>
-              <Button type="submit" disabled={isLoading} size="lg" className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
-                {isLoading ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <Wand2 className="mr-2 h-4 w-4" />
-                )}
-                Generate Script
-              </Button>
+              <div className="flex justify-center">
+                <Button type="submit" disabled={isLoading} size="lg" className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
+                  {isLoading ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Wand2 className="mr-2 h-4 w-4" />
+                  )}
+                  Generate Script
+                </Button>
+              </div>
             </form>
           </Form>
         </CardContent>
@@ -157,7 +159,7 @@ export function ProgressiveRelaxationForm() {
           >
             <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle className="text-2xl">Your Personalized Script</CardTitle>
+                <CardTitle className="text-2xl text-center">Your Personalized Script</CardTitle>
               </CardHeader>
               <CardContent>
                 {isLoading ? (
