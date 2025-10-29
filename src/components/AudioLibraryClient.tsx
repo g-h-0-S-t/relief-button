@@ -74,18 +74,30 @@ export function AudioLibraryClient() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    // This effect should run only once on the client to initialize the Audio object.
+    if (typeof window !== 'undefined' && !audioRef.current) {
       audioRef.current = new Audio();
-      audioRef.current.addEventListener('ended', () => {
-        setIsPlaying(false);
-        setCurrentTrack(null);
-      });
     }
-    return () => {
-      audioRef.current?.pause();
-      // Clean up event listener
+
+    const audioEl = audioRef.current;
+
+    const handleTrackEnd = () => {
+      setIsPlaying(false);
+      setCurrentTrack(null);
     };
-  }, []);
+
+    if (audioEl) {
+      audioEl.addEventListener('ended', handleTrackEnd);
+    }
+
+    // Cleanup function to remove event listener and pause audio
+    return () => {
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.removeEventListener('ended', handleTrackEnd);
+      }
+    };
+  }, []); // Empty dependency array ensures this runs only once on mount and cleans up on unmount.
 
   const handlePlayPause = (track: AudioTrack) => {
     if (currentTrack?.id === track.id) {
