@@ -73,7 +73,7 @@ export function ProgressiveRelaxationForm() {
     <div className="grid gap-12 md:grid-cols-1">
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="font-headline text-2xl">Create Your Script</CardTitle>
+          <CardTitle className="text-2xl">Create Your Script</CardTitle>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -157,7 +157,7 @@ export function ProgressiveRelaxationForm() {
           >
             <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle className="font-headline text-2xl">Your Personalized Script</CardTitle>
+                <CardTitle className="text-2xl">Your Personalized Script</CardTitle>
               </CardHeader>
               <CardContent>
                 {isLoading ? (

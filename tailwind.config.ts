@@ -9,9 +9,6 @@ export default {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        headline: ['var(--font-headline)'],
-      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
