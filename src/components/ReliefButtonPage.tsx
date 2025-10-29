@@ -133,7 +133,7 @@ export function ReliefButtonPage() {
       >
         <Button
           onClick={handleButtonClick}
-          className="h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64 rounded-full bg-primary text-primary-foreground border-4 border-white/50 shadow-2xl flex flex-col gap-2 button-glow hover:bg-primary/80"
+          className="h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64 rounded-full bg-primary text-primary-foreground border-4 border-white/20 shadow-lg flex flex-col gap-2 hover:bg-primary/90"
           aria-label="Increase click count"
         >
           <span className="text-4xl sm:text-5xl font-bold">{clickCount}</span>

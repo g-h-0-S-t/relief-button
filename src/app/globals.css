@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 240 10% 2%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 4%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 2%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 320 90% 55%; /* Neon Magenta */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 10% 6%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 10% 6%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 220 90% 60%; /* Electric Blue */
-    --accent-foreground: 0 0% 98%;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 91.2% 59.8%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 10% 8%;
-    --input: 240 10% 8%;
-    --ring: 220 90% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 240 10% 2%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 4%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 2%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 320 90% 55%; /* Neon Magenta */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 10% 6%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 10% 6%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 220 90% 60%; /* Electric Blue */
-    --accent-foreground: 0 0% 98%;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 91.2% 59.8%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 10% 8%;
-    --input: 240 10% 8%;
-    --ring: 220 90% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
   }
 }
 
@@ -54,23 +54,11 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground;
   }
 }
 
 @layer utilities {
-  .text-glow {
-    text-shadow:
-      0 0 5px hsl(var(--accent)),
-      0 0 10px hsl(var(--accent)),
-      0 0 20px hsl(var(--primary)),
-      0 0 40px hsl(var(--primary)),
-      0 0 70px hsl(var(--primary));
-  }
-  .button-glow {
-    box-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary)), 0 0 30px hsl(var(--primary) / 0.5);
-  }
-
   .confetti-piece {
     @apply absolute top-0 left-0 w-2 h-4;
     animation: fall 3s ease-out forwards;

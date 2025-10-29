@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
-import { Press_Start_2P } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { cn } from '@/lib/utils';
 
-const pressStart2P = Press_Start_2P({
-  weight: ['400'],
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-press-start',
+  variable: '--font-sans',
 });
 
 export const metadata = {
@@ -25,14 +24,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning={true} className="dark">
       <body
         className={cn(
-          'h-dvh bg-background text-foreground antialiased overflow-hidden font-sans',
-          pressStart2P.variable
+          'min-h-screen bg-background font-sans antialiased',
+          inter.variable
         )}
         suppressHydrationWarning={true}
       >
-        <div className="relative flex h-dvh flex-col bg-background text-foreground">
+        <div className="relative flex min-h-screen flex-col bg-background text-foreground">
           <Header />
-          <main className="flex-1 flex flex-col justify-center items-center">{children}</main>
+          <main className="flex-1 flex flex-col items-center justify-center">{children}</main>
         </div>
         <Toaster />
       </body>
