@@ -12,22 +12,14 @@ export function ReliefButtonPage() {
   const [milestoneMessage, setMilestoneMessage] = useState<string | null>(null);
   const [showMilestone, setShowMilestone] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
-  
-  const clickAudioRef = useRef<HTMLAudioElement | null>(null);
-  const milestoneAudioRef = useRef<HTMLAudioElement | null>(null);
-  const resetAudioRef = useRef<HTMLAudioElement | null>(null);
 
+  const clickAudioRef = useRef<HTMLAudioElement>(null);
+  const milestoneAudioRef = useRef<HTMLAudioElement>(null);
+  const resetAudioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const storedCount = localStorage.getItem('reliefClickCount');
     setClickCount(storedCount ? parseInt(storedCount, 10) : 0);
-    
-    // Initialize audio on the client
-    if (typeof window !== 'undefined') {
-      clickAudioRef.current = new Audio('/audio/coin.mp3');
-      milestoneAudioRef.current = new Audio('/audio/powerup.mp3');
-      resetAudioRef.current = new Audio('/audio/explosion.mp3');
-    }
   }, []);
 
   const handleButtonClick = () => {
@@ -66,6 +58,11 @@ export function ReliefButtonPage() {
 
   return (
     <div className="flex flex-col justify-center items-center gap-8 relative py-4">
+       {/* Audio elements for sound effects */}
+      <audio ref={clickAudioRef} src="/audio/coin.mp3" preload="auto"></audio>
+      <audio ref={milestoneAudioRef} src="/audio/powerup.mp3" preload="auto"></audio>
+      <audio ref={resetAudioRef} src="/audio/explosion.mp3" preload="auto"></audio>
+
       {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
       <AnimatePresence>
         {showMilestone && (
