@@ -74,46 +74,45 @@ export function AudioLibraryClient() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // This effect should run only once on the client to initialize the Audio object.
-    if (typeof window !== 'undefined' && !audioRef.current) {
-      audioRef.current = new Audio();
+    // Effect to play/pause audio when isPlaying or currentTrack changes
+    if (isPlaying && audioRef.current) {
+      audioRef.current.play().catch(error => console.error("Error playing audio:", error));
+    } else if (!isPlaying && audioRef.current) {
+      audioRef.current.pause();
     }
+  }, [isPlaying, currentTrack]);
 
-    const audioEl = audioRef.current;
-
-    const handleTrackEnd = () => {
-      setIsPlaying(false);
-      setCurrentTrack(null);
-    };
-
-    if (audioEl) {
-      audioEl.addEventListener('ended', handleTrackEnd);
-    }
-
-    // Cleanup function to remove event listener and pause audio
+  useEffect(() => {
+    // Cleanup effect
+    const audioElement = audioRef.current;
     return () => {
-      if (audioEl) {
-        audioEl.pause();
-        audioEl.removeEventListener('ended', handleTrackEnd);
+      if (audioElement) {
+        audioElement.pause();
+        audioElement.src = '';
       }
     };
-  }, []); // Empty dependency array ensures this runs only once on mount and cleans up on unmount.
+  }, []);
 
   const handlePlayPause = (track: AudioTrack) => {
+    // If it's the same track, just toggle play/pause
     if (currentTrack?.id === track.id) {
-      if (isPlaying) {
-        audioRef.current?.pause();
-        setIsPlaying(false);
-      } else {
-        audioRef.current?.play();
-        setIsPlaying(true);
-      }
+      setIsPlaying(!isPlaying);
     } else {
-      setCurrentTrack(track);
-      if(audioRef.current) {
-        audioRef.current.src = `/audio/${track.id}.mp3`; // Assuming mp3 files are in public/audio
+      // If there's an existing audio element, pause it and clean up
+      if (audioRef.current) {
+        audioRef.current.pause();
       }
-      audioRef.current?.play();
+      
+      // Create a new Audio object for the new track
+      const newAudio = new Audio(`/audio/${track.id}.mp3`);
+      newAudio.onended = () => {
+        setIsPlaying(false);
+        setCurrentTrack(null);
+        audioRef.current = null;
+      };
+      audioRef.current = newAudio;
+      
+      setCurrentTrack(track);
       setIsPlaying(true);
     }
   };
