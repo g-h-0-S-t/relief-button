@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true} className="dark">
       <body className={'h-dvh bg-background text-foreground antialiased overflow-hidden'} suppressHydrationWarning={true}>
-        <div className={cn('relative flex h-dvh flex-col bg-background text-foreground', pressStart2P.variable)}>
+        <div className={cn('relative flex h-dvh flex-col bg-background text-foreground text-center', pressStart2P.variable)}>
           <Header />
           <main className={`flex-1 flex flex-col font-sans`}>{children}</main>
         </div>

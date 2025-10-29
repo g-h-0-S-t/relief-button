@@ -25,7 +25,7 @@ const AudioTrackCard = ({
 
   return (
     <motion.div whileHover={{ y: -5 }} className="h-full">
-      <Card className="h-full flex flex-col overflow-hidden shadow-md transition-shadow hover:shadow-xl">
+      <Card className="h-full flex flex-col overflow-hidden shadow-md transition-shadow hover:shadow-xl text-center">
         {image ? (
           <div className="relative h-48 w-full">
             <Image
@@ -41,7 +41,7 @@ const AudioTrackCard = ({
             <Music className="h-12 w-12 text-muted-foreground" />
           </div>
         )}
-        <CardHeader>
+        <CardHeader className="items-center">
           <CardTitle className="font-headline text-xl">{track.title}</CardTitle>
           <CardDescription className="flex items-center gap-2 pt-1">
             {IconComponent} {track.type} &middot; {track.duration}
