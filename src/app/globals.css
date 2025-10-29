@@ -24,7 +24,6 @@
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
     --radius: 0.5rem;
-    --font-literata: 'Literata', serif;
   }
 
   .dark {
@@ -56,7 +55,6 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: var(--font-literata);
   }
 }
 
