@@ -14,6 +14,10 @@ export const hundredsMilestoneMessages: string[] = [
   "JACKPOT!", "MEGA HIT!", "ULTRA COMBO!", "GODLIKE!", "LEGENDARY!", "MYTHICAL!", "DIVINE!", "UNSTOPPABLE!", "SUPREME!", "TRANSCENDENT!", "COSMIC!", "ETHEREAL!", "CELESTIAL!", "GALACTIC!", "NEBULA!", "SUPERNOVA!", "BIG BANG!", "HIGH SCORE!", "LEVEL UP!", "MASTER!", "CHAMPION!", "VICTORY!", "PERFECT!", "INCREDIBLE!", "PHENOMENAL!", "MONUMENTAL!", "ASTRONOMICAL!",
 ];
 
+export const thousandsMilestoneMessages: string[] = [
+  "FIRECRACKER!", "KABOOM!", "GALAXY BRAIN!", "TO THE MOON!", "4TH DIMENSION!", "ZENITH!", "APEX!", "PEAK HUMAN!", "OVER 9000!"
+];
+
 
 export type AudioTrack = {
   id: string;

@@ -2,17 +2,30 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { tensMilestoneMessages, hundredsMilestoneMessages } from '@/lib/data';
+import { tensMilestoneMessages, hundredsMilestoneMessages, thousandsMilestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
-import ConfettiExplosion from 'react-confetti-explosion';
 import { RefreshCcw } from 'lucide-react';
 import { RainbowText } from './RainbowText';
+
+const CONFETTI_COUNT = 50;
+const FIRECRACKER_PARTICLES = 30;
+
+const confettiColors = [
+  'bg-red-500',
+  'bg-yellow-500',
+  'bg-green-500',
+  'bg-blue-500',
+  'bg-indigo-500',
+  'bg-purple-500',
+  'bg-pink-500',
+];
 
 export function ReliefButtonPage() {
   const [clickCount, setClickCount] = useState(0);
   const [milestoneMessage, setMilestoneMessage] = useState<string | null>(null);
   const [showMilestone, setShowMilestone] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const [showFirecrackers, setShowFirecrackers] = useState(false);
 
   useEffect(() => {
     const storedCount = localStorage.getItem('reliefClickCount');
@@ -26,10 +39,14 @@ export function ReliefButtonPage() {
 
     let specialMessage = null;
 
-    if (newClickCount > 0 && newClickCount % 100 === 0) {
+    if (newClickCount > 0 && newClickCount % 1000 === 0) {
+      specialMessage = thousandsMilestoneMessages[Math.floor(Math.random() * thousandsMilestoneMessages.length)];
+      setShowFirecrackers(true);
+      setTimeout(() => setShowFirecrackers(false), 2000);
+    } else if (newClickCount > 0 && newClickCount % 100 === 0) {
       specialMessage = hundredsMilestoneMessages[Math.floor(Math.random() * hundredsMilestoneMessages.length)];
       setShowConfetti(true);
-      setTimeout(() => setShowConfetti(false), 3000); // Confetti lasts for 3 seconds
+      setTimeout(() => setShowConfetti(false), 3000);
     } else if (newClickCount > 0 && newClickCount % 10 === 0) {
       specialMessage = tensMilestoneMessages[Math.floor(Math.random() * tensMilestoneMessages.length)];
     }
@@ -37,7 +54,7 @@ export function ReliefButtonPage() {
     if (specialMessage) {
       setMilestoneMessage(specialMessage);
       setShowMilestone(true);
-      setTimeout(() => setShowMilestone(false), 2000); // Message disappears after 2 seconds
+      setTimeout(() => setShowMilestone(false), 2000);
     }
   };
 
@@ -47,11 +64,55 @@ export function ReliefButtonPage() {
     setMilestoneMessage(null);
     setShowMilestone(false);
     setShowConfetti(false);
+    setShowFirecrackers(false);
   }
 
   return (
     <div className="flex flex-col justify-center items-center gap-8 relative py-4 text-center">
-      {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {showConfetti &&
+          Array.from({ length: CONFETTI_COUNT }).map((_, index) => (
+            <div
+              key={index}
+              className={`confetti-piece ${confettiColors[index % confettiColors.length]}`}
+              style={{
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 2}s`,
+                transform: `rotate(${Math.random() * 360}deg)`,
+              }}
+            />
+          ))}
+        {showFirecrackers &&
+          Array.from({ length: 5 }).map((_, clusterIndex) => (
+            <div key={clusterIndex} 
+              style={{
+                position: 'absolute',
+                left: `${15 + Math.random() * 70}%`,
+                top: `${15 + Math.random() * 70}%`,
+              }}
+            >
+              {Array.from({ length: FIRECRACKER_PARTICLES }).map((_, index) => {
+                const angle = (index / FIRECRACKER_PARTICLES) * 360;
+                const distance = 50 + Math.random() * 50;
+                return (
+                  <div
+                    key={index}
+                    className="firecracker"
+                    style={
+                      {
+                        '--translateX': `${Math.cos(angle * Math.PI / 180) * distance}px`,
+                        '--translateY': `${Math.sin(angle * Math.PI / 180) * distance}px`,
+                        animationDelay: `${clusterIndex * 0.2}s`,
+                        background: `hsl(${Math.random() * 360}, 100%, 70%)`
+                      } as React.CSSProperties
+                    }
+                  />
+                )})}
+            </div>
+          ))
+        }
+      </div>
+
       <AnimatePresence>
         {showMilestone && milestoneMessage ? (
           <motion.div
