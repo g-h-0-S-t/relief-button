@@ -22,8 +22,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning={true}>
-      <body className={cn('h-dvh bg-background text-foreground antialiased overflow-hidden', literata.variable)}>
-        <div className={'relative flex h-dvh flex-col bg-background text-foreground'}>
+      <body className={'h-dvh bg-background text-foreground antialiased overflow-hidden'}>
+        <div className={cn('relative flex h-dvh flex-col bg-background text-foreground', literata.variable)}>
           <Header />
           <main className={`flex-1 flex flex-col`}>{children}</main>
         </div>
