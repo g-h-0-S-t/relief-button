@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
+import { Press_Start_2P } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
+import { cn } from '@/lib/utils';
+
+const pressStart2P = Press_Start_2P({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-press-start-2p',
+});
 
 export const metadata: Metadata = {
   title: 'Relief Button',
@@ -15,15 +23,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="h-dvh bg-background font-body text-foreground antialiased overflow-hidden">
+      <body
+        className={cn(
+          'h-dvh bg-background text-foreground antialiased overflow-hidden font-body',
+          pressStart2P.variable
+        )}
+      >
         <div className="relative flex h-full flex-col bg-background">
           <Header />
           <main className="flex-1 flex flex-col">{children}</main>

@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['"Press Start 2P"', 'cursive'],
-        headline: ['"Press Start 2P"', 'cursive'],
+        body: ['var(--font-press-start-2p)', 'cursive'],
+        headline: ['var(--font-press-start-2p)', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',
