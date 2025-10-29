@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "audio-1",
+      "description": "Person meditating at sunrise",
+      "imageUrl": "https://images.unsplash.com/photo-1630406866478-a2fca6070d25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZWRpdGF0aW9uJTIwc3VucmlzZXxlbnwwfHx8fDE3NjE3MDY0NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meditation sunrise"
+    },
+    {
+      "id": "audio-2",
+      "description": "Calm ocean waves on a sandy beach",
+      "imageUrl": "https://images.unsplash.com/photo-1551418988-c21e451467b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvY2VhbiUyMGJlYWNofGVufDB8fHx8MTc2MTcyMzk4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ocean beach"
+    },
+    {
+      "id": "audio-3",
+      "description": "Starry night sky over a quiet landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1465101162946-4377e57745c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuaWdodCUyMHNreXxlbnwwfHx8fDE3NjE2ODYyOTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "night sky"
+    },
+    {
+      "id": "audio-4",
+      "description": "Sunlight filtering through a lush green rainforest canopy",
+      "imageUrl": "https://images.unsplash.com/photo-1739910614656-0442209a4355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmFpbmZvcmVzdCUyMGNhbm9weXxlbnwwfHx8fDE3NjE3MzM0MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rainforest canopy"
+    },
+    {
+      "id": "audio-5",
+      "description": "Close up of a person's hands in a meditative pose",
+      "imageUrl": "https://images.unsplash.com/photo-1601060970138-d2f3f3879af7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWRpdGF0aW9uJTIwaGFuZHN8ZW58MHx8fHwxNzYxNzMzNDMzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meditation hands"
+    },
+    {
+      "id": "audio-6",
+      "description": "A warm, crackling fireplace in a cozy room",
+      "imageUrl": "https://images.unsplash.com/photo-1609537643158-a0fe43b1d830?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3p5JTIwZmlyZXBsYWNlfGVufDB8fHx8MTc2MTczMzQzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cozy fireplace"
+    }
+  ]
 }
