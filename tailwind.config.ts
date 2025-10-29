@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)'],
+        sans: ['var(--font-press-start)'],
         display: ['var(--font-press-start)'],
       },
       colors: {
