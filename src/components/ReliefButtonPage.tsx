@@ -5,27 +5,17 @@ import { Button } from '@/components/ui/button';
 import { tensMilestoneMessages, hundredsMilestoneMessages, thousandsMilestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RefreshCcw } from 'lucide-react';
-import { RainbowText } from './RainbowText';
+import { Heading } from './Heading';
 
-const CONFETTI_COUNT = 50;
-const FIRECRACKER_PARTICLES = 30;
-
-const confettiColors = [
-  'bg-red-500',
-  'bg-yellow-500',
-  'bg-green-500',
-  'bg-blue-500',
-  'bg-indigo-500',
-  'bg-purple-500',
-  'bg-pink-500',
-];
+const SHIMMER_COUNT = 50;
+const BURST_PARTICLES = 30;
 
 export function ReliefButtonPage() {
   const [clickCount, setClickCount] = useState(0);
   const [milestoneMessage, setMilestoneMessage] = useState<string | null>(null);
   const [showMilestone, setShowMilestone] = useState(false);
-  const [showConfetti, setShowConfetti] = useState(false);
-  const [showFirecrackers, setShowFirecrackers] = useState(false);
+  const [showShimmer, setShowShimmer] = useState(false);
+  const [showBurst, setShowBurst] = useState(false);
 
   useEffect(() => {
     const storedCount = localStorage.getItem('reliefClickCount');
@@ -41,12 +31,12 @@ export function ReliefButtonPage() {
 
     if (newClickCount > 0 && newClickCount % 1000 === 0) {
       specialMessage = thousandsMilestoneMessages[Math.floor(Math.random() * thousandsMilestoneMessages.length)];
-      setShowFirecrackers(true);
-      setTimeout(() => setShowFirecrackers(false), 2000);
+      setShowBurst(true);
+      setTimeout(() => setShowBurst(false), 2000);
     } else if (newClickCount > 0 && newClickCount % 100 === 0) {
       specialMessage = hundredsMilestoneMessages[Math.floor(Math.random() * hundredsMilestoneMessages.length)];
-      setShowConfetti(true);
-      setTimeout(() => setShowConfetti(false), 3000);
+      setShowShimmer(true);
+      setTimeout(() => setShowShimmer(false), 3000);
     } else if (newClickCount > 0 && newClickCount % 10 === 0) {
       specialMessage = tensMilestoneMessages[Math.floor(Math.random() * tensMilestoneMessages.length)];
     }
@@ -54,7 +44,7 @@ export function ReliefButtonPage() {
     if (specialMessage) {
       setMilestoneMessage(specialMessage);
       setShowMilestone(true);
-      setTimeout(() => setShowMilestone(false), 2000);
+      setTimeout(() => setShowMilestone(false), 2500);
     }
   };
 
@@ -63,26 +53,26 @@ export function ReliefButtonPage() {
     localStorage.setItem('reliefClickCount', '0');
     setMilestoneMessage(null);
     setShowMilestone(false);
-    setShowConfetti(false);
-    setShowFirecrackers(false);
+    setShowShimmer(false);
+    setShowBurst(false);
   }
 
   return (
     <div className="flex flex-col justify-center items-center gap-8 relative py-4 text-center">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {showConfetti &&
-          Array.from({ length: CONFETTI_COUNT }).map((_, index) => (
+        {showShimmer &&
+          Array.from({ length: SHIMMER_COUNT }).map((_, index) => (
             <div
               key={index}
-              className={`confetti-piece ${confettiColors[index % confettiColors.length]}`}
+              className="shimmer-particle"
               style={{
                 left: `${Math.random() * 100}%`,
                 animationDelay: `${Math.random() * 2}s`,
-                transform: `rotate(${Math.random() * 360}deg)`,
+                animationDuration: `${2 + Math.random() * 3}s`,
               }}
             />
           ))}
-        {showFirecrackers &&
+        {showBurst &&
           Array.from({ length: 5 }).map((_, clusterIndex) => (
             <div key={clusterIndex} 
               style={{
@@ -91,19 +81,19 @@ export function ReliefButtonPage() {
                 top: `${15 + Math.random() * 70}%`,
               }}
             >
-              {Array.from({ length: FIRECRACKER_PARTICLES }).map((_, index) => {
-                const angle = (index / FIRECRACKER_PARTICLES) * 360;
+              {Array.from({ length: BURST_PARTICLES }).map((_, index) => {
+                const angle = (index / BURST_PARTICLES) * 360;
                 const distance = 50 + Math.random() * 50;
                 return (
                   <div
                     key={index}
-                    className="firecracker"
+                    className="burst-particle"
                     style={
                       {
                         '--translateX': `${Math.cos(angle * Math.PI / 180) * distance}px`,
                         '--translateY': `${Math.sin(angle * Math.PI / 180) * distance}px`,
                         animationDelay: `${clusterIndex * 0.2}s`,
-                        background: `hsl(${Math.random() * 360}, 100%, 70%)`
+                        background: `hsl(${217 + Math.random() * 40}, 100%, ${70 + Math.random() * 30}%)`
                       } as React.CSSProperties
                     }
                   />
@@ -122,7 +112,7 @@ export function ReliefButtonPage() {
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
             className="h-10"
           >
-            <RainbowText text={milestoneMessage} className="text-2xl sm:text-4xl font-bold text-center" />
+            <Heading text={milestoneMessage} className="text-2xl sm:text-4xl font-bold text-center" />
           </motion.div>
         ) : <div className="h-10"></div>}
       </AnimatePresence>

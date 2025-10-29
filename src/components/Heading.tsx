@@ -3,12 +3,12 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 
-interface RainbowTextProps {
+interface HeadingProps {
   text: string;
   className?: string;
 }
 
-export const RainbowText: React.FC<RainbowTextProps> = ({ text, className }) => {
+export const Heading: React.FC<HeadingProps> = ({ text, className }) => {
   return (
     <h1 className={cn("text-primary", className)}>
       {text}

@@ -59,33 +59,43 @@
 }
 
 @layer utilities {
-  .confetti-piece {
-    @apply absolute top-0 left-0 w-2 h-4;
-    animation: fall 3s ease-out forwards;
+  .shimmer-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: hsl(var(--primary));
+    border-radius: 50%;
+    animation: shimmer-fall 3s ease-in-out forwards;
+    opacity: 0;
+    box-shadow: 0 0 8px hsl(var(--primary)), 0 0 12px hsl(var(--primary)), 0 0 16px hsl(var(--primary));
   }
 
-  @keyframes fall {
+  @keyframes shimmer-fall {
     0% {
-      transform: translateY(-10vh) rotate(0deg);
+      transform: translateY(-20vh) scale(0.5);
       opacity: 1;
     }
+    50% {
+      opacity: 0.8;
+    }
     100% {
-      transform: translateY(100vh) rotate(720deg);
+      transform: translateY(110vh) scale(1);
       opacity: 0;
     }
   }
 
-  .firecracker {
+  .burst-particle {
     position: absolute;
-    width: 4px;
-    height: 4px;
+    width: 6px;
+    height: 6px;
     background-color: white;
     border-radius: 50%;
-    animation: firecracker-burst 1s ease-out forwards;
+    animation: burst-effect 1.2s ease-out forwards;
     opacity: 0;
+    box-shadow: 0 0 10px #fff, 0 0 15px #fff, 0 0 20px hsl(var(--accent));
   }
 
-  @keyframes firecracker-burst {
+  @keyframes burst-effect {
     0% {
       transform: scale(0.5);
       opacity: 1;

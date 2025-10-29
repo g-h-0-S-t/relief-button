@@ -8,7 +8,7 @@ export default function Home() {
           Relief Button
         </h1>
         <p className="mt-6 text-lg text-muted-foreground md:text-xl">
-          Your personal space for calm. Press the button.
+          Find your calm, one click at a time.
         </p>
       </section>
       <ReliefButtonPage />
