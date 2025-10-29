@@ -2,6 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
+import { Press_Start_2P } from 'next/font/google';
+import { cn } from '@/lib/utils';
+
+const pressStart2P = Press_Start_2P({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-press-start',
+});
 
 export const metadata: Metadata = {
   title: 'Relief Button',
@@ -16,9 +24,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body className={'h-dvh bg-background text-foreground antialiased overflow-hidden'} suppressHydrationWarning={true}>
-        <div className={'relative flex h-dvh flex-col bg-background text-foreground'}>
+        <div className={cn('relative flex h-dvh flex-col bg-background text-foreground', pressStart2P.variable)}>
           <Header />
-          <main className={`flex-1 flex flex-col`}>{children}</main>
+          <main className={`flex-1 flex flex-col font-sans`}>{children}</main>
         </div>
         <Toaster />
       </body>

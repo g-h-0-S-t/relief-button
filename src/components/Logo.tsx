@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("flex items-center gap-2", className)}>
       <Gamepad2 className="h-7 w-7 text-accent text-glow" />
-      <span className="text-xl font-bold text-foreground">
+      <span className="text-xl font-bold text-foreground font-display">
         Relief Button
       </span>
     </Link>
