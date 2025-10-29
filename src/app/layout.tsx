@@ -3,7 +3,6 @@ import { Press_Start_2P } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
-import { cn } from '@/lib/utils';
 
 const pressStart2P = Press_Start_2P({
   subsets: ['latin'],
@@ -23,9 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`h-dvh bg-background text-foreground antialiased overflow-hidden ${pressStart2P.className}`}
+        className={'h-dvh bg-background text-foreground antialiased overflow-hidden'}
       >
-        <div className="relative flex h-full flex-col bg-background">
+        <div className={`relative flex h-full flex-col bg-background ${pressStart2P.className}`}>
           <Header />
           <main className="flex-1 flex flex-col">{children}</main>
         </div>
