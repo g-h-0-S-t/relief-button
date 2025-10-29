@@ -71,66 +71,67 @@ const AudioTrackCard = ({
 export function AudioLibraryClient() {
   const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    // Effect to play/pause audio when isPlaying or currentTrack changes
-    if (isPlaying && audioRef.current) {
-      audioRef.current.play().catch(error => console.error("Error playing audio:", error));
-    } else if (!isPlaying && audioRef.current) {
-      audioRef.current.pause();
-    }
-  }, [isPlaying, currentTrack]);
-
-  useEffect(() => {
-    // Cleanup effect
     const audioElement = audioRef.current;
+    if (!audioElement) return;
+
+    const handleEnded = () => {
+      setIsPlaying(false);
+    };
+
+    audioElement.addEventListener('ended', handleEnded);
+
     return () => {
-      if (audioElement) {
-        audioElement.pause();
-        audioElement.src = '';
-      }
+      audioElement.removeEventListener('ended', handleEnded);
     };
   }, []);
 
+  useEffect(() => {
+    if (audioRef.current) {
+        if (isPlaying) {
+            audioRef.current.play().catch(error => console.error("Error playing audio:", error));
+        } else {
+            audioRef.current.pause();
+        }
+    }
+  }, [isPlaying]);
+
+
+  useEffect(() => {
+    if (currentTrack && audioRef.current) {
+        audioRef.current.src = `/audio/${currentTrack.id}.mp3`;
+        setIsPlaying(true);
+    }
+  }, [currentTrack]);
+
+
   const handlePlayPause = (track: AudioTrack) => {
-    // If it's the same track, just toggle play/pause
     if (currentTrack?.id === track.id) {
       setIsPlaying(!isPlaying);
     } else {
-      // If there's an existing audio element, pause it and clean up
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-      
-      // Create a new Audio object for the new track
-      const newAudio = new Audio(`/audio/${track.id}.mp3`);
-      newAudio.onended = () => {
-        setIsPlaying(false);
-        setCurrentTrack(null);
-        audioRef.current = null;
-      };
-      audioRef.current = newAudio;
-      
       setCurrentTrack(track);
-      setIsPlaying(true);
     }
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {audioTracks.map(track => {
-        const image = placeholderImages.find(img => img.id === track.imageId);
-        return (
-          <AudioTrackCard
-            key={track.id}
-            track={track}
-            image={image}
-            isPlaying={isPlaying && currentTrack?.id === track.id}
-            onPlayPause={() => handlePlayPause(track)}
-          />
-        );
-      })}
-    </div>
+    <>
+      <audio ref={audioRef} />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {audioTracks.map(track => {
+          const image = placeholderImages.find(img => img.id === track.imageId);
+          return (
+            <AudioTrackCard
+              key={track.id}
+              track={track}
+              image={image}
+              isPlaying={isPlaying && currentTrack?.id === track.id}
+              onPlayPause={() => handlePlayPause(track)}
+            />
+          );
+        })}
+      </div>
+    </>
   );
 }
