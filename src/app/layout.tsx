@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
-import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Relief Button',
@@ -16,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning={true}>
-      <body className={'h-dvh bg-background text-foreground antialiased overflow-hidden'}>
+      <body className={'h-dvh bg-background text-foreground antialiased overflow-hidden'} suppressHydrationWarning={true}>
         <div className={'relative flex h-dvh flex-col bg-background text-foreground'}>
           <Header />
           <main className={`flex-1 flex flex-col`}>{children}</main>
