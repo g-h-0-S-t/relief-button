@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { tensMilestoneMessages, hundredsMilestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -13,17 +13,12 @@ export function ReliefButtonPage() {
   const [showMilestone, setShowMilestone] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
 
-  const clickAudioRef = useRef<HTMLAudioElement>(null);
-  const milestoneAudioRef = useRef<HTMLAudioElement>(null);
-  const resetAudioRef = useRef<HTMLAudioElement>(null);
-
   useEffect(() => {
     const storedCount = localStorage.getItem('reliefClickCount');
     setClickCount(storedCount ? parseInt(storedCount, 10) : 0);
   }, []);
 
   const handleButtonClick = () => {
-    clickAudioRef.current?.play();
     const newClickCount = clickCount + 1;
     setClickCount(newClickCount);
     localStorage.setItem('reliefClickCount', newClickCount.toString());
@@ -32,12 +27,10 @@ export function ReliefButtonPage() {
 
     if (newClickCount > 0 && newClickCount % 100 === 0) {
       specialMessage = hundredsMilestoneMessages[Math.floor(Math.random() * hundredsMilestoneMessages.length)];
-      milestoneAudioRef.current?.play();
       setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 3000); // Confetti lasts for 3 seconds
     } else if (newClickCount > 0 && newClickCount % 10 === 0) {
       specialMessage = tensMilestoneMessages[Math.floor(Math.random() * tensMilestoneMessages.length)];
-      milestoneAudioRef.current?.play();
     }
     
     if (specialMessage) {
@@ -48,7 +41,6 @@ export function ReliefButtonPage() {
   };
 
   const handleResetClick = () => {
-    resetAudioRef.current?.play();
     setClickCount(0);
     localStorage.setItem('reliefClickCount', '0');
     setMilestoneMessage(null);
@@ -58,14 +50,9 @@ export function ReliefButtonPage() {
 
   return (
     <div className="flex flex-col justify-center items-center gap-8 relative py-4">
-       {/* Audio elements for sound effects */}
-      <audio ref={clickAudioRef} src="/audio/coin.mp3" preload="auto"></audio>
-      <audio ref={milestoneAudioRef} src="/audio/powerup.mp3" preload="auto"></audio>
-      <audio ref={resetAudioRef} src="/audio/explosion.mp3" preload="auto"></audio>
-
       {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
       <AnimatePresence>
-        {showMilestone && (
+        {showMilestone ? (
           <motion.div
             initial={{ opacity: 0, y: 50, scale: 0.5 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -75,8 +62,7 @@ export function ReliefButtonPage() {
           >
             {milestoneMessage}
           </motion.div>
-        )}
-         {!showMilestone && <div className="h-10"></div>}
+        ) : <div className="h-10"></div>}
       </AnimatePresence>
       <motion.div
         whileHover={{ scale: 1.05 }}

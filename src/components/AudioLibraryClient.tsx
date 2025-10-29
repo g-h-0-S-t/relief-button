@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -51,10 +51,10 @@ const AudioTrackCard = ({
           <p className="text-muted-foreground">{track.description}</p>
         </CardContent>
         <CardFooter>
-          <Button onClick={onPlayPause} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button onClick={onPlayPause} className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled>
             {isPlaying ? (
               <>
-                <Pause className="mr-2 h-4 w-4" /> Pause
+                <Pause className="mr-2 h-4 w-4" /> Paused
               </>
             ) : (
               <>
@@ -69,69 +69,35 @@ const AudioTrackCard = ({
 };
 
 export function AudioLibraryClient() {
-  const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
+  const [currentTrackId, setCurrentTrackId] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
-
-  useEffect(() => {
-    const audioElement = audioRef.current;
-    if (!audioElement) return;
-
-    const handleEnded = () => {
-      setIsPlaying(false);
-    };
-
-    audioElement.addEventListener('ended', handleEnded);
-
-    return () => {
-      audioElement.removeEventListener('ended', handleEnded);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (audioRef.current) {
-        if (isPlaying) {
-            audioRef.current.play().catch(error => console.error("Error playing audio:", error));
-        } else {
-            audioRef.current.pause();
-        }
-    }
-  }, [isPlaying]);
-
-
-  useEffect(() => {
-    if (currentTrack && audioRef.current) {
-        audioRef.current.src = `/audio/${currentTrack.id}.mp3`;
-        setIsPlaying(true);
-    }
-  }, [currentTrack]);
-
 
   const handlePlayPause = (track: AudioTrack) => {
-    if (currentTrack?.id === track.id) {
+    // Audio playback is disabled.
+    if (currentTrackId === track.id) {
       setIsPlaying(!isPlaying);
     } else {
-      setCurrentTrack(track);
+      setCurrentTrackId(track.id);
+      setIsPlaying(true);
     }
   };
 
   return (
-    <>
-      <audio ref={audioRef} />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {audioTracks.map(track => {
-          const image = placeholderImages.find(img => img.id === track.imageId);
-          return (
-            <AudioTrackCard
-              key={track.id}
-              track={track}
-              image={image}
-              isPlaying={isPlaying && currentTrack?.id === track.id}
-              onPlayPause={() => handlePlayPause(track)}
-            />
-          );
-        })}
-      </div>
-    </>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {audioTracks.map(track => {
+        const image = placeholderImages.find(img => img.id === track.imageId);
+        return (
+          <AudioTrackCard
+            key={track.id}
+            track={track}
+            image={image}
+            isPlaying={isPlaying && currentTrackId === track.id}
+            onPlayPause={() => {
+              // No-op
+            }}
+          />
+        );
+      })}
+    </div>
   );
 }
