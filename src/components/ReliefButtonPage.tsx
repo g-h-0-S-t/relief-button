@@ -65,7 +65,7 @@ export function ReliefButtonPage() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center pb-20 md:pb-32 gap-8 relative">
+    <div className="flex flex-col justify-center items-center pb-20 md:pb-28 gap-8 relative">
       {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
       <AnimatePresence>
         {showMilestone && (
@@ -74,7 +74,7 @@ export function ReliefButtonPage() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -50, scale: 0.5 }}
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-            className="text-4xl font-headline text-glow font-bold h-10"
+            className="text-2xl sm:text-4xl font-headline text-glow font-bold h-10 text-center"
           >
             {milestoneMessage}
           </motion.div>
@@ -88,10 +88,10 @@ export function ReliefButtonPage() {
       >
         <Button
           onClick={handleButtonClick}
-          className="h-52 w-52 md:h-64 md:w-64 rounded-full bg-primary text-primary-foreground border-4 border-white/50 shadow-2xl flex flex-col gap-2 button-glow hover:bg-primary/80"
+          className="h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64 rounded-full bg-primary text-primary-foreground border-4 border-white/50 shadow-2xl flex flex-col gap-2 button-glow hover:bg-primary/80"
           aria-label="Increase click count"
         >
-          <span className="text-5xl font-bold font-headline">{clickCount}</span>
+          <span className="text-4xl sm:text-5xl font-bold font-headline">{clickCount}</span>
         </Button>
       </motion.div>
       <Button variant="ghost" onClick={handleResetClick} aria-label="Reset click count">
