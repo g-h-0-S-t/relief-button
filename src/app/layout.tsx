@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
+import { cn } from '@/lib/utils';
+import { Press_Start_2P } from 'next/font/google';
 
-const inter = Inter({
+const pressStart2P = Press_Start_2P({
   subsets: ['latin'],
-  variable: '--font-sans',
+  weight: '400',
+  variable: '--font-headline',
 });
 
 export const metadata: Metadata = {
@@ -20,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={cn('dark', pressStart2P.variable)}>
       <body
         className={'h-dvh bg-background text-foreground antialiased overflow-hidden'}
       >
