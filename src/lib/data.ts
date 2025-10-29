@@ -37,6 +37,17 @@ export const relaxationTechniques: RelaxationTechnique[] = [
   },
 ];
 
+export const milestoneMessages: { [key: number]: string } = {
+  10: "You've taken 10 steps towards calm. Well done!",
+  25: '25 moments of peace. You are doing great!',
+  50: "50 presses! You're building a wonderful habit of self-care.",
+  100: "Wow, 100! You're a true champion of tranquility.",
+  200: '200 clicks! Your commitment to your well-being is inspiring.',
+  500: "500 moments of relief. You've created a powerful anchor for peace.",
+  1000: 'An incredible 1000 presses! You are a master of finding calm.',
+};
+
+
 export type AudioTrack = {
   id: string;
   title: string;
