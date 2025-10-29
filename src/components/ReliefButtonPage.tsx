@@ -6,6 +6,7 @@ import { tensMilestoneMessages, hundredsMilestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
 import ConfettiExplosion from 'react-confetti-explosion';
 import { RefreshCcw } from 'lucide-react';
+import { RainbowText } from './RainbowText';
 
 export function ReliefButtonPage() {
   const [clickCount, setClickCount] = useState(0);
@@ -49,18 +50,18 @@ export function ReliefButtonPage() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center gap-8 relative py-4">
+    <div className="flex flex-col justify-center items-center gap-8 relative py-4 text-center">
       {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
       <AnimatePresence>
-        {showMilestone ? (
+        {showMilestone && milestoneMessage ? (
           <motion.div
             initial={{ opacity: 0, y: 50, scale: 0.5 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -50, scale: 0.5 }}
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-            className="text-2xl sm:text-4xl font-bold h-10 text-center text-glow"
+            className="h-10"
           >
-            {milestoneMessage}
+            <RainbowText text={milestoneMessage} className="text-2xl sm:text-4xl font-bold text-center" />
           </motion.div>
         ) : <div className="h-10"></div>}
       </AnimatePresence>
