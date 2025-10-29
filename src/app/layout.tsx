@@ -23,10 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={cn(
-          'h-dvh bg-background text-foreground antialiased overflow-hidden',
-          pressStart2P.className
-        )}
+        className={`h-dvh bg-background text-foreground antialiased overflow-hidden ${pressStart2P.className}`}
       >
         <div className="relative flex h-full flex-col bg-background">
           <Header />
