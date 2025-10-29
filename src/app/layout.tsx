@@ -24,9 +24,9 @@ export default function RootLayout({
       <body
         className={'h-dvh bg-background text-foreground antialiased overflow-hidden'}
       >
-        <div className={`relative flex h-full flex-col bg-background ${pressStart2P.className}`}>
+        <div className={`relative flex h-full flex-col bg-background`}>
           <Header />
-          <main className="flex-1 flex flex-col">{children}</main>
+          <main className={`flex-1 flex flex-col ${pressStart2P.className}`}>{children}</main>
         </div>
         <Toaster />
       </body>
