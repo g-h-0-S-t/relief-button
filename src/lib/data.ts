@@ -1,11 +1,3 @@
-export type RelaxationTechnique = {
-  title: string;
-  description: string;
-  type: 'Breathing' | 'Visualization' | 'Affirmation' | 'Mindfulness';
-};
-
-export const relaxationTechniques: RelaxationTechnique[] = [];
-
 export const tensMilestoneMessages: string[] = [
   "NICE!", "AWESOME!", "KEEP GOING!", "YOU ROCK!", "SWEET!", "COOL!", "GREAT!", "SUPER!", "RAD!", "FAB!", "WOW!", "AMAZING!", "EXCELLENT!", "FANTASTIC!", "SPLENDID!", "MARVELOUS!",
 ];
