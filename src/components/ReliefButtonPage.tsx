@@ -2,26 +2,15 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { milestoneMessages } from '@/lib/data';
+import { tensMilestoneMessages, hundredsMilestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
-
-const milestoneJackpotMessages: { [key: number]: string } = {
-  100: "JACKPOT!",
-  200: "MEGA HIT!",
-  300: "ULTRA COMBO!",
-  400: "GODLIKE!",
-  500: "LEGENDARY!",
-  600: "MYTHICAL!",
-  700: "DIVINE!",
-  800: "UNSTOPPABLE!",
-  900: "SUPREME!",
-  1000: "TRANSCENDENT!",
-};
+import ConfettiExplosion from 'react-confetti-explosion';
 
 export function ReliefButtonPage() {
   const [clickCount, setClickCount] = useState(0);
   const [milestoneMessage, setMilestoneMessage] = useState<string | null>(null);
   const [showMilestone, setShowMilestone] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
   
   const clickAudioRef = useRef<HTMLAudioElement | null>(null);
   const milestoneAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -46,10 +35,12 @@ export function ReliefButtonPage() {
     let specialMessage = null;
 
     if (newClickCount > 0 && newClickCount % 100 === 0) {
-      specialMessage = milestoneJackpotMessages[newClickCount] || "JACKPOT!";
+      specialMessage = hundredsMilestoneMessages[Math.floor(Math.random() * hundredsMilestoneMessages.length)];
       milestoneAudioRef.current?.play();
+      setShowConfetti(true);
+      setTimeout(() => setShowConfetti(false), 3000); // Confetti lasts for 3 seconds
     } else if (newClickCount > 0 && newClickCount % 10 === 0) {
-      specialMessage = milestoneMessages[newClickCount] || 'NICE!';
+      specialMessage = tensMilestoneMessages[Math.floor(Math.random() * tensMilestoneMessages.length)];
       milestoneAudioRef.current?.play();
     }
     
@@ -61,7 +52,8 @@ export function ReliefButtonPage() {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center pb-20 md:pb-32 gap-8">
+    <div className="flex flex-col justify-center items-center pb-20 md:pb-32 gap-8 relative">
+      {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
       <AnimatePresence>
         {showMilestone && (
           <motion.div

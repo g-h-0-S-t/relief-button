@@ -6,15 +6,13 @@ export type RelaxationTechnique = {
 
 export const relaxationTechniques: RelaxationTechnique[] = [];
 
-export const milestoneMessages: { [key: number]: string } = {
-  10: "NICE!",
-  25: 'AWESOME!',
-  50: "JACKPOT!",
-  100: "MEGA HIT!",
-  200: 'ULTRA COMBO!',
-  500: "GODLIKE!",
-  1000: 'LEGENDARY!',
-};
+export const tensMilestoneMessages: string[] = [
+  "NICE!", "AWESOME!", "KEEP GOING!", "YOU ROCK!", "SWEET!", "COOL!", "GREAT!", "SUPER!", "RAD!", "FAB!", "WOW!", "AMAZING!", "EXCELLENT!", "FANTASTIC!", "SPLENDID!", "MARVELOUS!",
+];
+
+export const hundredsMilestoneMessages: string[] = [
+  "JACKPOT!", "MEGA HIT!", "ULTRA COMBO!", "GODLIKE!", "LEGENDARY!", "MYTHICAL!", "DIVINE!", "UNSTOPPABLE!", "SUPREME!", "TRANSCENDENT!", "COSMIC!", "ETHEREAL!", "CELESTIAL!", "GALACTIC!", "NEBULA!", "SUPERNOVA!", "BIG BANG!", "HIGH SCORE!", "LEVEL UP!", "MASTER!", "CHAMPION!", "VICTORY!", "PERFECT!", "INCREDIBLE!", "PHENOMENAL!", "MONUMENTAL!", "ASTRONOMICAL!",
+];
 
 
 export type AudioTrack = {
