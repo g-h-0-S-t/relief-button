@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { tensMilestoneMessages, hundredsMilestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
 import ConfettiExplosion from 'react-confetti-explosion';
+import { RefreshCcw } from 'lucide-react';
 
 export function ReliefButtonPage() {
   const [clickCount, setClickCount] = useState(0);
@@ -14,6 +15,8 @@ export function ReliefButtonPage() {
   
   const clickAudioRef = useRef<HTMLAudioElement | null>(null);
   const milestoneAudioRef = useRef<HTMLAudioElement | null>(null);
+  const resetAudioRef = useRef<HTMLAudioElement | null>(null);
+
 
   useEffect(() => {
     const storedCount = localStorage.getItem('reliefClickCount');
@@ -23,6 +26,7 @@ export function ReliefButtonPage() {
     if (typeof window !== 'undefined') {
       clickAudioRef.current = new Audio('/audio/coin.mp3');
       milestoneAudioRef.current = new Audio('/audio/powerup.mp3');
+      resetAudioRef.current = new Audio('/audio/explosion.mp3');
     }
   }, []);
 
@@ -51,6 +55,15 @@ export function ReliefButtonPage() {
     }
   };
 
+  const handleResetClick = () => {
+    resetAudioRef.current?.play();
+    setClickCount(0);
+    localStorage.setItem('reliefClickCount', '0');
+    setMilestoneMessage(null);
+    setShowMilestone(false);
+    setShowConfetti(false);
+  }
+
   return (
     <div className="flex flex-col justify-center items-center pb-20 md:pb-32 gap-8 relative">
       {showConfetti && <ConfettiExplosion force={0.8} duration={3000} particleCount={250} width={1600} />}
@@ -61,11 +74,12 @@ export function ReliefButtonPage() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -50, scale: 0.5 }}
             transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-            className="text-4xl font-headline text-glow font-bold"
+            className="text-4xl font-headline text-glow font-bold h-10"
           >
             {milestoneMessage}
           </motion.div>
         )}
+         {!showMilestone && <div className="h-10"></div>}
       </AnimatePresence>
       <motion.div
         whileHover={{ scale: 1.05 }}
@@ -80,6 +94,9 @@ export function ReliefButtonPage() {
           <span className="text-5xl font-bold font-headline">{clickCount}</span>
         </Button>
       </motion.div>
+      <Button variant="ghost" onClick={handleResetClick} aria-label="Reset click count">
+        <RefreshCcw className="mr-2 h-4 w-4" /> Reset
+      </Button>
     </div>
   );
 }
