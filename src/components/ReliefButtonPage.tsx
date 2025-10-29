@@ -1,28 +1,59 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { milestoneMessages } from '@/lib/data';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const milestoneJackpotMessages: { [key: number]: string } = {
+  100: "JACKPOT!",
+  200: "MEGA HIT!",
+  300: "ULTRA COMBO!",
+  400: "GODLIKE!",
+  500: "LEGENDARY!",
+  600: "MYTHICAL!",
+  700: "DIVINE!",
+  800: "UNSTOPPABLE!",
+  900: "SUPREME!",
+  1000: "TRANSCENDENT!",
+};
 
 export function ReliefButtonPage() {
   const [clickCount, setClickCount] = useState(0);
   const [milestoneMessage, setMilestoneMessage] = useState<string | null>(null);
   const [showMilestone, setShowMilestone] = useState(false);
+  
+  const clickAudioRef = useRef<HTMLAudioElement | null>(null);
+  const milestoneAudioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const storedCount = localStorage.getItem('reliefClickCount');
     setClickCount(storedCount ? parseInt(storedCount, 10) : 0);
+    
+    // Initialize audio on the client
+    if (typeof window !== 'undefined') {
+      clickAudioRef.current = new Audio('/audio/coin.mp3');
+      milestoneAudioRef.current = new Audio('/audio/powerup.mp3');
+    }
   }, []);
 
   const handleButtonClick = () => {
+    clickAudioRef.current?.play();
     const newClickCount = clickCount + 1;
     setClickCount(newClickCount);
     localStorage.setItem('reliefClickCount', newClickCount.toString());
 
     let specialMessage = null;
-    if (milestoneMessages[newClickCount]) {
-      specialMessage = milestoneMessages[newClickCount];
+
+    if (newClickCount > 0 && newClickCount % 100 === 0) {
+      specialMessage = milestoneJackpotMessages[newClickCount] || "JACKPOT!";
+      milestoneAudioRef.current?.play();
+    } else if (newClickCount > 0 && newClickCount % 10 === 0) {
+      specialMessage = milestoneMessages[newClickCount] || 'NICE!';
+      milestoneAudioRef.current?.play();
+    }
+    
+    if (specialMessage) {
       setMilestoneMessage(specialMessage);
       setShowMilestone(true);
       setTimeout(() => setShowMilestone(false), 2000); // Message disappears after 2 seconds
