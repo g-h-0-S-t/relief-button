@@ -22,11 +22,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={cn('dark', pressStart2P.variable)}>
       <body
         className={cn(
-          'h-dvh bg-background text-foreground antialiased overflow-hidden font-body',
-          pressStart2P.variable
+          'h-dvh bg-background text-foreground antialiased overflow-hidden font-body'
         )}
       >
         <div className="relative flex h-full flex-col bg-background">
