@@ -93,7 +93,6 @@ export function ReliefButtonPage() {
                         '--translateX': `${Math.cos(angle * Math.PI / 180) * distance}px`,
                         '--translateY': `${Math.sin(angle * Math.PI / 180) * distance}px`,
                         animationDelay: `${clusterIndex * 0.2}s`,
-                        background: `hsl(${217 + Math.random() * 40}, 100%, ${70 + Math.random() * 30}%)`
                       } as React.CSSProperties
                     }
                   />
